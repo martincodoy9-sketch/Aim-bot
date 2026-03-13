@@ -1,0 +1,30 @@
+local p=game.Players.LocalPlayer
+local rs=game:GetService("RunService")
+local cam=workspace.CurrentCamera
+
+local g=Instance.new("ScreenGui",p.PlayerGui)
+
+local b=Instance.new("TextButton",g)
+b.Size=UDim2.new(0,60,0,60)
+b.Position=UDim2.new(.5,-30,.8,0)
+b.Text="aim"
+b.BackgroundColor3=Color3.fromRGB(30,30,30)
+b.TextColor3=Color3.new(1,1,1)
+Instance.new("UICorner",b).CornerRadius=UDim.new(1,0)
+
+local on=false
+local t=nil
+
+b.MouseButton1Click:Connect(function()
+	on=not on
+	b.Text=on and "on" or "off"
+end)
+
+rs.RenderStepped:Connect(function()
+	if on and t and t.Character then
+		local h=t.Character:FindFirstChild("Head")
+		if h then
+			cam.CFrame=CFrame.new(cam.CFrame.Position,h.Position)
+		end
+	end
+end)
